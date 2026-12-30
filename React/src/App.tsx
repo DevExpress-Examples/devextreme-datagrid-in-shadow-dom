@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import './App.css';
 import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
-import ODataStore from 'devextreme/data/odata/store';
+import ArrayStore from 'devextreme/data/array_store';
 import DataGrid, {
   Column,
   type DataGridTypes,
@@ -12,19 +12,14 @@ import DataGrid, {
   SearchPanel,
 } from 'devextreme-react/data-grid';
 import DiscountCell from './DiscountCell.tsx';
+import { sales } from './data.ts';
 
 const pageSizes = [10, 25, 50, 100];
 
 const dataSourceOptions = {
-  store: new ODataStore({
-    version: 2,
-    url: 'https://js.devexpress.com/Demos/SalesViewer/odata/DaySaleDtoes',
+  store: new ArrayStore({
     key: 'Id',
-    beforeSend(request): void {
-      const year = new Date().getFullYear() - 1;
-      request.params.startDate = `${year}-05-10`;
-      request.params.endDate = `${year}-5-15`;
-    },
+    data: sales,
   }),
 };
 
