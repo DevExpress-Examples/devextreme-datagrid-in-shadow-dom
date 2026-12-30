@@ -11,20 +11,14 @@ import {
   type DxDataGridTypes,
 } from 'devextreme-vue/data-grid';
 import DataSource from 'devextreme/data/data_source';
-import 'devextreme/data/odata/store';
 import DiscountCell from './components/DiscountCell.vue';
+import { sales } from './data';
 
 const dataSource = new DataSource({
   store: {
-    type: 'odata',
-    version: 2,
-    url: 'https://js.devexpress.com/Demos/SalesViewer/odata/DaySaleDtoes',
+    type: 'array',
     key: 'Id',
-    beforeSend(request) {
-      const year = new Date().getFullYear() - 1;
-      request.params.startDate = `${year}-05-10`;
-      request.params.endDate = `${year}-5-15`;
-    },
+    data: sales,
   },
 });
 
