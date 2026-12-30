@@ -1,21 +1,15 @@
 import { Injectable } from '@angular/core';
-import 'devextreme/data/odata/store';
 import DataSource from 'devextreme/data/data_source';
+import { sales } from './app.data';
 
 @Injectable()
 export class Service {
   getDataSource(): DataSource {
     return new DataSource({
       store: {
-        type: 'odata',
-        version: 2,
-        url: 'https://js.devexpress.com/Demos/SalesViewer/odata/DaySaleDtoes',
+        type: 'array',
         key: 'Id',
-        beforeSend(request): void {
-          const year = new Date().getFullYear() - 1;
-          request.params.startDate = `${year}-05-10`;
-          request.params.endDate = `${year}-5-15`;
-        },
+        data: sales,
       },
     });
   }
